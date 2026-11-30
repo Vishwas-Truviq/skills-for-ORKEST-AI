@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+node_modules/
+# generated output of a real customer export (contains real e-mail addresses): regenerate with run_ui_migration.py
+reference-output/
+# never commit Pega exports
+*.zip
+*.jar
