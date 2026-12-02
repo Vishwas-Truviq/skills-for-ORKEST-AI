@@ -1,6 +1,6 @@
 ---
 name: pega-questionnaire-to-surveyjs
-description: Converts Pega questionnaires and forms - Pega Survey question pages (Rule-PegaQ-QuestionGroup/Question/QuestionCollection), Constellation views (Rule-UI-View) and legacy sections (Rule-HTML-Section) shown by flow actions - into SurveyJS JSON rendered in React, and wires each form to a Camunda 7 or Camunda 8 user task. Use for any Pega form, screen, question page or questionnaire migration. Always SurveyJS, never Camunda Forms.
+description: Converts Pega questionnaires and forms - Pega Survey question pages (Rule-PegaQ-QuestionGroup/Question/QuestionCollection), Constellation views (Rule-UI-View) and legacy sections (Rule-HTML-Section) shown by flow actions - into SurveyJS JSON rendered in React, and wires each form to a Camunda 7 or Camunda 8 user task. Use for any Pega form, screen, question page or questionnaire migration. Always SurveyJS, never Camunda Forms. Not for: BPMN or DMN authoring (use camunda-bpmn, camunda7-bpmn or the pega-decision-* skills), groups and authorizations (use pega-access-to-camunda-authorizations), or Camunda Forms.
 license: Proprietary - internal migration tooling
 compatibility: Python 3.9+. Reads XML from extract_pega_rap.py; uses ../pega-ui-foundation/scripts. React app needs survey-core + survey-react-ui (v2).
 metadata:
@@ -47,6 +47,14 @@ Camunda specifics (form key, candidate groups, completion payload): `references/
 - Do not hand-write questions or choice lists - re-run the script after extending `control_map.json` or the alias table.
 - `issues.json` **error** = field not converted (shown as read-only placeholder with `[UNMAPPED ...]`); report each.
 - A **defect** `hard-coded-operator` means Pega routes work to one named person: model it as a group or the case creator.
+
+## Dependencies (read before wiring)
+Coding agent: this skill converts only forms. It needs the BPMN user task (Stage 2 owner pastes our `user-tasks.fragment.xml`), the decision rules that drive field logic, and data for choice lists; it feeds `pega-portals-to-react` (`TaskFormPage`), the Stage 7 `FORM_MAP` and the security review.
+- **Why we depend on others:** a form is only reachable through a user task with form reference `surveyjs:<form>`; visibility and validation rules belong to the rules skills; who sees a task is decided by the BPMN and Camunda authorizations, not here.
+- **Why others depend on us:** every user task needs a form, and the portal's task page is our `TaskFormPage`.
+- **Missing input:** flag with exit 2 (rule, field, reason); never invent logic, endpoints or groups.
+- **Not yours to decide:** SurveyJS vs Camunda Forms (OD-2); browser-direct vs backend completion (OD-5).
+- Full upstream/downstream tables, contracts and verified platform facts: `references/dependencies.md`; shared contracts and open decisions: `../pega-ui-foundation/references/pipeline-contracts.md`.
 
 ## Design principle and exit codes (mandatory - read before running or editing)
 If something cannot be mapped with certainty the converter **stops or flags it**; it never guesses silently and never

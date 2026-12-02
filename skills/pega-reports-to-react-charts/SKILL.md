@@ -1,6 +1,6 @@
 ---
 name: pega-reports-to-react-charts
-description: Converts Pega reports - Report Definitions (columns, functions like @@pxDay, aggregates, group-by, filters with relative dates and parameters, sorting, chart settings), Constellation insights, report-backed data pages and dashboard landing pages - into React chart/table components (Recharts by default, Plotly with --chart-lib plotly), one parameterised SQL query per report, a small Express report API, and sync jobs that fill reporting tables from Camunda 7 or Camunda 8. Use for any Pega report, chart, graph, insight or dashboard migration.
+description: Converts Pega reports - Report Definitions (columns, functions like @@pxDay, aggregates, group-by, filters with relative dates and parameters, sorting, chart settings), Constellation insights, report-backed data pages and dashboard landing pages - into React chart/table components (Recharts by default, Plotly with --chart-lib plotly), one parameterised SQL query per report, a small Express report API, and sync jobs that fill reporting tables from Camunda 7 or Camunda 8. Use for any Pega report, chart, graph, insight or dashboard migration. Not for: database schema design (use new-database), report access roles (use pega-access-to-camunda-authorizations) or scheduling the sync jobs (use pega-job-scheduler-to-camunda).
 license: Proprietary - internal migration tooling
 compatibility: Python 3.9+. React app needs recharts and/or plotly.js-dist-min + react-plotly.js (Plotly is lazy-loaded); API needs express + pg (PostgreSQL SQL dialect). Uses ../pega-ui-foundation/scripts.
 metadata:
@@ -48,6 +48,14 @@ Serve: `app.use('/api', reportsRouter({ pool, sqlFile: 'reports.sql.json' }))`. 
 - Do not invent charts the business never had: disabled Pega charts are reported (`chart-disabled`), not enabled silently.
 - Unknown functions/operators are emitted as `TODO` in SQL and reported - fix in `reporting_model.json` or by hand.
 - Status colours stay stable: pass `CASE_STATUSES` as `seriesOrder` (ReportView does).
+
+## Dependencies (read before wiring)
+Coding agent: this skill converts report definitions into SQL, a report API and charts. It needs tables from the data stage, process variables from the BPMN and a schedule for the sync jobs; it feeds portal landing pages, Stage 7 and the security review.
+- **Why we depend on others:** Camunda has no report store; Pega reports read the database (or Elasticsearch), so tables and sync must be provided, and report access follows roles from the access skill.
+- **Why others depend on us:** portal landing pages are our dashboards.
+- **Missing input:** flag the unresolved column or data page (exit 2); never guess a column.
+- **Not yours to decide:** table names (data stage owns the schema); report visibility (access skill); enforce row-level access in the API, not the chart.
+- Full tables, contracts and verified facts: `references/dependencies.md`; shared contracts and open decisions: `../pega-ui-foundation/references/pipeline-contracts.md`.
 
 ## Design principle and exit codes (mandatory - read before running or editing)
 If something cannot be mapped with certainty the converter **stops or flags it**; it never guesses silently and never

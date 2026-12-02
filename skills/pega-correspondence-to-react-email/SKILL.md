@@ -1,6 +1,6 @@
 ---
 name: pega-correspondence-to-react-email
-description: Converts Pega correspondence (Rule-Obj-Corr e-mail/SMS templates, Rule-Corr-Fragment includes) into React components with the same content and the merge fields as props, finds where and when each mail is sent (activities, flow shapes, flow-action submit, job schedulers, queues) and generates Camunda 7 external-task / Camunda 8 job-worker send steps plus a Node worker. Use for any Pega mail, notification or correspondence template migration.
+description: Converts Pega correspondence (Rule-Obj-Corr e-mail/SMS templates, Rule-Corr-Fragment includes) into React components with the same content and the merge fields as props, finds where and when each mail is sent (activities, flow shapes, flow-action submit, job schedulers, queues) and generates Camunda 7 external-task / Camunda 8 job-worker send steps plus a Node worker. Use for any Pega mail, notification or correspondence template migration. Not for: choosing the connector for outbound mail (use pega-connector-to-camunda), SLA timers or schedulers (use pega-job-scheduler-to-camunda) or inbound mail (use pega-service-to-camunda).
 license: Proprietary - internal migration tooling
 compatibility: Python 3.9+. Fidelity test and worker need Node 18+ with react, react-dom, esbuild. Uses ../pega-ui-foundation/scripts.
 metadata:
@@ -49,6 +49,14 @@ SMTP per Pega account via env (`SMTP_<ACCOUNT>_HOST` ...). Pega passwords are en
 - `send-guard-mismatch`: a send step guarded by another template's When (copy/paste) - shows the probable intended guard + subject.
 - `scheduled-activity-sends-nothing`: scheduled activity sets a subject but never sends.
 - also `scheduler-disabled`, `template-never-sent`, `empty-template` - say which mails are not live today.
+
+## Dependencies (read before wiring)
+Coding agent: this skill converts mail templates and finds where each mail is sent. It needs the BPMN send task, trigger sources (SLA timers, queue processors, schedulers) and merge-field data; it feeds the send worker, the security review and tests.
+- **Why we depend on others:** a template is not a send; the trigger is a flow shape or timer, the transport is a connector or worker, and settings come from required-env.
+- **Why others depend on us:** the send task needs rendered bodies and, if the person chooses a worker, our `c7-worker.mjs` / `c8-worker.mjs`.
+- **Missing input:** flag a template whose trigger is not found (exit 2); never wire a send you cannot trace.
+- **Not yours to decide:** connector (`pega-connector-to-camunda`) vs our worker (OD-4); the person's Studio choice wins over the plan.
+- Full tables, contracts and verified facts: `references/dependencies.md`; shared contracts and open decisions: `../pega-ui-foundation/references/pipeline-contracts.md`.
 
 ## Design principle and exit codes (mandatory - read before running or editing)
 If something cannot be mapped with certainty the converter **stops or flags it**; it never guesses silently and never

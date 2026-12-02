@@ -1,6 +1,6 @@
 ---
 name: pega-portals-to-react
-description: Converts Pega role-based portals (Rule-Portal navigation and creatable case types, Rule-Persona, access groups, access roles, operators, work groups, work baskets, Rule-UI-Routing) into a React portal shell with role-gated routes, a Camunda task inbox and case creation, plus Camunda 7 groups/authorizations or Camunda 8 roles/groups/authorizations seed files. Use for any Pega portal, persona, access-group-to-portal or work-queue migration.
+description: Converts Pega role-based portals (Rule-Portal navigation and creatable case types, Rule-Persona, access groups, access roles, operators, work groups, work baskets, Rule-UI-Routing) into a React portal shell with role-gated routes, a Camunda task inbox and case creation, plus Camunda 7 groups/authorizations or Camunda 8 roles/groups/authorizations seed files. Use for any Pega portal, persona, access-group-to-portal or work-queue migration. Not for: authorizations design (use pega-access-to-camunda-authorizations), forms (use pega-questionnaire-to-surveyjs) or reports (use pega-reports-to-react-charts).
 license: Proprietary - internal migration tooling
 compatibility: Python 3.9+. React app needs react-router-dom v6. Seed scripts need Node 18+. Uses ../pega-ui-foundation/scripts.
 metadata:
@@ -48,6 +48,14 @@ Users are only written with `--include-users` (never passwords; operator ids tha
 node identity/seed-camunda7.mjs identity/camunda7.json --dry-run     # then without --dry-run
 node identity/seed-camunda8.mjs identity/camunda8.json --dry-run     # 8.6/8.7: create the same in Identity/Keycloak
 ```
+
+## Dependencies (read before wiring)
+Coding agent: this skill converts navigation, role gates, work queues and identity seeds. It needs group/role ids from `pega-access-to-camunda-authorizations`, routing from the BPMN, `TaskFormPage` from the questionnaire skill and dashboards from the reports skill; it feeds Stage 7 (frontend), the security review and approval routing.
+- **Why we depend on others:** the portal only displays what Camunda returns; identity is owned by the access skill; the task page and dashboards come from sibling skills.
+- **Why others depend on us:** approval tasks route to groups our seeds create, and the frontend needs a shell and inbox.
+- **Missing input:** flag with exit 2; do not run seeds that could contradict the access skill.
+- **Not yours to decide:** one login vs role-gated portals (OD-1: Stage 7 standard says one login); who owns identity seeds (OD-3). `RoleGate` is UX, not security.
+- Full tables, contracts and verified facts: `references/dependencies.md`; shared contracts and open decisions: `../pega-ui-foundation/references/pipeline-contracts.md`.
 
 ## Design principle and exit codes (mandatory - read before running or editing)
 If something cannot be mapped with certainty the converter **stops or flags it**; it never guesses silently and never

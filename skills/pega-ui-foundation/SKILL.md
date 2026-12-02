@@ -1,6 +1,6 @@
 ---
 name: pega-ui-foundation
-description: Entry point for migrating the user-facing parts of a Pega application (questionnaires/forms, correspondence/e-mails, reports/charts, role-based portals) to React + SurveyJS on Camunda 7 or Camunda 8. Use when given a Pega RAP/export zip, a folder with *_rules.jar, or XML already extracted by extract_pega_rap.py, and asked to convert, inventory or report on any of those four features. One command runs extraction and all four converters and writes MIGRATION_REPORT.md. It flags anything it cannot map with certainty (exit codes 0/1/2/3, --allow-review) instead of guessing.
+description: Entry point for migrating the user-facing parts of a Pega application (questionnaires/forms, correspondence/e-mails, reports/charts, role-based portals) to React + SurveyJS on Camunda 7 or Camunda 8. Use when given a Pega RAP/export zip, a folder with *_rules.jar, or XML already extracted by extract_pega_rap.py, and asked to convert, inventory or report on any of those four features. One command runs extraction and all four converters and writes MIGRATION_REPORT.md. It flags anything it cannot map with certainty (exit codes 0/1/2/3, --allow-review) instead of guessing. Not for: BPMN/DMN authoring, identity design, integrations or database design (use the camunda-*, pega-access-to-camunda-authorizations, pega-connector-to-camunda and new-database skills).
 license: Proprietary - internal migration tooling
 compatibility: Python 3.9+ (standard library only). Node 18+ optional (React fidelity test, workers). Generates for Camunda 7.x and Camunda 8.6+ (choose with --camunda 7|8|both; see "Choose the Camunda version FIRST").
 metadata:
@@ -77,6 +77,18 @@ Output: `<out>/MIGRATION_REPORT.md` (read this first), `run_summary.json`, `_xml
 | Report definitions, insights, charts | `pega-reports-to-react-charts` | `reports/specs/*.json`, `reports.sql.json` |
 | Portals, personas, access groups | `pega-portals-to-react` | `portals/portalConfig.json`, `identity/` |
 
+### Dependencies on other skills (read before touching more than one feature)
+Coding agent: these four skills cover only the plan's "UI, correspondence, access & reporting" line. Case design, rules, data pages, integrations, identity and the Stage 7 frontend belong to other Orkest skills; never re-implement them, flag what you cannot resolve (exit 2).
+```
+Stage 2 BPMN (user tasks, send tasks) --formKey--> questionnaire --TaskFormPage--> portals
+pega-access-to-camunda-authorizations <--same group ids--> portals seeds + questionnaire candidate groups
+Data stage tables (new-database) -------> reports --dashboards--> portals landing pages
+pega-connector-to-camunda / job-scheduler <--> correspondence (templates, triggers, send worker)
+```
+- **Why we depend on them:** a form needs a user task, a mail needs a trigger and a transport, a report needs a table, a portal needs identity and routing. Our converters only see the Pega export.
+- **Why they depend on us:** every user task needs a form, every landing page a dashboard, every send task a rendered body, every approval group an identity seed.
+- **Open decisions you must not settle** (one-login vs role-gated portals, SurveyJS vs Camunda Forms, identity-seed owner, connector vs worker for mail, browser-direct calls): record them as flags; see `references/pipeline-contracts.md` and the "Dependencies" reference of each feature skill.
+
 ## 3. Reporting results to the user
 
 Summarise from `MIGRATION_REPORT.md`, keeping its severities:
@@ -102,3 +114,4 @@ Summarise from `MIGRATION_REPORT.md`, keeping its severities:
 - `references/extraction-accuracy.md` - what the extractor proves, what it fixed, what is not in a RAP at all.
 - `references/camunda-7-vs-8.md` - every place the generated code differs between Camunda 7 and 8.
 - `references/pega-xml-cheatsheet.md` - XML layout, versions, scoping, expression syntax.
+- `references/pipeline-contracts.md` - how this package fits the Orkest pipeline: upstream/downstream skills and stages, shared contracts, open decisions OD-1..OD-6, verified and unverified platform facts.

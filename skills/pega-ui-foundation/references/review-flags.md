@@ -1,5 +1,13 @@
 # Design principle, exit codes and the flag catalogue
 
+## Contents
+- [The principle (mandatory)](#the-principle-mandatory)
+- [Exit codes (every converter script and `run_ui_migration.py`)](#exit-codes-every-converter-script-and-run_ui_migrationpy)
+- [Where to read the flags](#where-to-read-the-flags)
+- [What is never guessed (and what is done instead)](#what-is-never-guessed-and-what-is-done-instead)
+- [Flag catalogue (every kind the scripts can raise)](#flag-catalogue-every-kind-the-scripts-can-raise)
+- [Writing a new converter or flag (rules for implementers)](#writing-a-new-converter-or-flag-rules-for-implementers)
+
 ## The principle (mandatory)
 When a converter meets something it **cannot map with certainty**, it must **stop or flag it**. It never guesses silently.
 It never fabricates missing business logic, API contracts, configuration or dependencies. Semantic correctness, security,
