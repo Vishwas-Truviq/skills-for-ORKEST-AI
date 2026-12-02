@@ -7,6 +7,7 @@ or be synced into one. Shared rules: `../pega-ui-foundation/references/pipeline-
 - [Needs from upstream](#needs-from-upstream)
 - [Feeds downstream](#feeds-downstream)
 - [Why the coupling exists](#why-the-coupling-exists)
+- [Paths (relative to the Orkest repo root)](#paths-relative-to-the-orkest-repo-root)
 
 ## Needs from upstream
 | Area / skill | Contract | Why we need it | If missing |
@@ -30,3 +31,17 @@ or be synced into one. Shared rules: `../pega-ui-foundation/references/pipeline-
 - Pega Report Definitions run against the database by default and optionally Elasticsearch (queries with joins or embedded properties fall back to the database); BIX is a separate export add-on (docs.pega.com help 8.7, Academy). Camunda has no equivalent store, so the data stage must provide tables and our sync jobs fill them from Camunda.
 - Insights and data-page-backed reports: Pega behaviour UNVERIFIED; flag instead of mapping.
 - Row-level access has no Camunda equivalent; the report API must enforce it, not the chart component.
+
+## Paths (relative to the Orkest repo root)
+Coding agent: open these when you need the upstream or downstream detail. They exist in the Orkest repo (`.claude/...`); in the standalone package replace `.claude/skills/` with `skills/` for our own five skills, and treat the others as unavailable (flag, do not guess).
+
+| Relation | Path | Use it for |
+|---|---|---|
+| Upstream | `.claude/skills/new-database/SKILL.md` | Schema owner: tables the report SQL reads |
+| Upstream | `.claude/skills/pega-job-scheduler-to-camunda/SKILL.md` | Scheduling of the sync jobs |
+| Upstream | `.claude/skills/pega-access-to-camunda-authorizations/SKILL.md` | Roles allowed to see reports |
+| Upstream | `.claude/standards/intake-and-prefill.md` | IST formatting (section 3) |
+| Upstream | `.claude/skills/camunda-bpmn/SKILL.md` | Process variables the sync reads (C7: `camunda7-bpmn`) |
+| Downstream | `.claude/skills/pega-portals-to-react/SKILL.md` | Landing pages use our dashboards |
+| Downstream | `.claude/skills/new-react-app/SKILL.md` | Stage 7 frontend |
+| Downstream | `.claude/skills/camunda-security-review/SKILL.md` | Reviews report API and SQL |

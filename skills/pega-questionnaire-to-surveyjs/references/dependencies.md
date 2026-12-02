@@ -8,6 +8,7 @@ and other skills depend on it for the form behind every user task. Shared rules 
 - [Needs from upstream](#needs-from-upstream)
 - [Feeds downstream](#feeds-downstream)
 - [Why the coupling exists](#why-the-coupling-exists)
+- [Paths (relative to the Orkest repo root)](#paths-relative-to-the-orkest-repo-root)
 
 ## Needs from upstream
 | Area / skill | Contract (exact artifact) | Why we need it | If missing |
@@ -33,3 +34,21 @@ and other skills depend on it for the form behind every user task. Shared rules 
 - Who sees a task is backend: the BPMN user task and Camunda authorizations. In 8.9 candidate groups are not evaluated by Tasklist V2, so a portal that filters by group is a convenience, not a control (UNVERIFIED whether `/v2/user-tasks/search` filters by group).
 - `externalReference` is opaque to Camunda ("depends on your implementation"), so the name `surveyjs:FORM` is our contract with the BPMN owner. The field returned to the client (`externalFormReference`) is UNVERIFIED for 8.9: check the OpenAPI spec before relying on it.
 - Submit validation in SurveyJS is UX only. Authoritative validation belongs in the worker or backend (OD-5).
+
+## Paths (relative to the Orkest repo root)
+Coding agent: open these when you need the upstream or downstream detail. They exist in the Orkest repo (`.claude/...`); in the standalone package replace `.claude/skills/` with `skills/` for our own five skills, and treat the others as unavailable (flag, do not guess).
+
+| Relation | Path | Use it for |
+|---|---|---|
+| Upstream | `.claude/skills/camunda-bpmn/SKILL.md` | C8 BPMN owner (user task, `zeebe:formDefinition`) |
+| Upstream | `.claude/skills/camunda7-bpmn/SKILL.md` | C7 BPMN owner (`camunda:formKey`) |
+| Upstream | `.claude/skills/pega-decision-table-to-dmn-camunda8/SKILL.md` | Decision rules behind field logic (also `pega-decision-table-to-dmn-camunda7`, `pega-decision-tree-to-dmn-camunda8`, `pega-scorecard-to-camunda8`, `pega-casematch-to-camunda8`) |
+| Upstream | `.claude/skills/pega-connector-to-camunda/SKILL.md` | Lookup service tasks that fill form fields |
+| Upstream | `.claude/skills/pega-access-to-camunda-authorizations/SKILL.md` | Group ids for candidate groups |
+| Upstream | `.claude/skills/new-database/SKILL.md` | Data stage tables for choice lists and prefill |
+| Upstream | `.claude/standards/intake-and-prefill.md` | Prefilled / looked-up / person-entered field rules (section 2) |
+| Related, conflict | `.claude/skills/camunda-forms/SKILL.md` | Camunda Forms authoring; OD-2 (SurveyJS vs Camunda Forms) |
+| Downstream | `.claude/skills/pega-portals-to-react/SKILL.md` | Consumes `TaskFormPage` |
+| Downstream | `.claude/skills/new-react-app/references/case-workspace.md` | Stage 7 `FORM_MAP`, one-login rule |
+| Downstream | `.claude/skills/camunda-security-review/SKILL.md` | Reviews forms and front end |
+| Downstream | `.claude/skills/pega-camunda7-e2e-pipeline/scripts/pega_coverage.py` | Coverage check: a form per user task |

@@ -11,6 +11,7 @@ Sources are cited; anything not verified says `UNVERIFIED`.
 - [Open decisions (record them, do not settle them)](#open-decisions-record-them-do-not-settle-them)
 - [Verified platform facts](#verified-platform-facts)
 - [What to do when an input is missing](#what-to-do-when-an-input-is-missing)
+- [Paths (relative to the Orkest repo root)](#paths-relative-to-the-orkest-repo-root)
 
 ## Where this package sits
 The pipeline (`pega-camunda8-e2e-pipeline` / `pega-camunda7-e2e-pipeline`) plans with the person first (Studio interview, approved
@@ -87,3 +88,27 @@ Pega (docs.pega.com; versions 7.x-8.5, no 8.9+/Constellation page verified):
 1. Never invent it (design principle in `review-flags.md`). Write a flag with rule, field and reason; exit 2.
 2. Name the upstream skill or stage that should have provided it (the Upstream rows in each feature skill's `references/dependencies.md`).
 3. Continue with the rest; leave the dependent field empty and editable, the route visible as `NotMigrated`, the send step unwired.
+
+## Paths (relative to the Orkest repo root)
+Coding agent: open these when you need the upstream or downstream detail. They exist in the Orkest repo (`.claude/...`); in the standalone package replace `.claude/skills/` with `skills/` for our own five skills, and treat the others as unavailable (flag, do not guess).
+
+| Relation | Path | Use it for |
+|---|---|---|
+| Manifest (stages, skills per engine) | `.claude/skill-manifest.json` | Real stage names and which skills load when |
+| Index (engine to skills) | `.claude/skills-index.json` | `byEngine.pega-camunda8` / `pega-camunda7` |
+| Plan interview prompt | `apps/studio/server/src/pega-chat.ts` | Feature areas and plan sections 1-12 |
+| Pipeline (C8) | `.claude/skills/pega-camunda8-e2e-pipeline/SKILL.md` | Stages, gates, optional evidence rule |
+| Pipeline (C7) | `.claude/skills/pega-camunda7-e2e-pipeline/SKILL.md` | Same for Camunda 7.24 |
+| Stage 2 BPMN detail | `.claude/skills/camunda-e2e-pipeline/references/stage-2-bpmn.md` | Pega handover, mapping matrix |
+| Stage 7/7b/9 detail | `.claude/skills/camunda-e2e-pipeline/references/stage-7-9-frontend-security-runtime.md` | Frontend, security review, runtime |
+| Frontend standard | `.claude/skills/new-react-app/references/case-workspace.md` | One login, stage chevrons, `FORM_MAP` (OD-1) |
+| Standards | `.claude/standards/intake-and-prefill.md` | Prefill, IST, e-mail validation |
+| Standards | `.claude/standards/required-env.md` | Settings by NAME |
+| Standards | `.claude/standards/plan-interview.md` | How open points become interview questions |
+| Standards | `.claude/standards/organization-inputs.md` | Organization UI template wins |
+| Identity owner | `.claude/skills/pega-access-to-camunda-authorizations/SKILL.md` | Groups, roles, authorizations (OD-3) |
+| Mail owner | `.claude/skills/pega-connector-to-camunda/SKILL.md` | Connector vs worker (OD-4) |
+| Schedulers / SLA | `.claude/skills/pega-job-scheduler-to-camunda/SKILL.md` | SLA timers, queue processors |
+| Coverage check | `.claude/skills/pega-camunda7-e2e-pipeline/scripts/pega_coverage.py` | Pega mapping coverage |
+| Security gate | `.claude/skills/camunda-security-review/scripts/security_gate.py` | Stage 7b gate |
+| Validator | `.claude/skills/orkest-core/scripts/validate_skills.py` | Skill format check before a PR |

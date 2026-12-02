@@ -7,6 +7,7 @@ skill's worker is **not yours to decide** (OD-4). Shared rules: `../pega-ui-foun
 - [Needs from upstream](#needs-from-upstream)
 - [Feeds downstream](#feeds-downstream)
 - [Why the coupling exists](#why-the-coupling-exists)
+- [Paths (relative to the Orkest repo root)](#paths-relative-to-the-orkest-repo-root)
 
 ## Needs from upstream
 | Area / skill | Contract | Why we need it | If missing |
@@ -31,3 +32,18 @@ skill's worker is **not yours to decide** (OD-4). Shared rules: `../pega-ui-foun
 - Pega sends correspondence from a Notify shape or a Utility shape (`Work-.CorrNew`), queued and sent by the SendCorr agent; flow mail needs a `Data-EmailAccount` of type Notify (docs.pega.com help v8.2-8.5). Declare Trigger as a mail trigger is UNVERIFIED.
 - So the template alone is not enough: the same mail needs a trigger (process design), a transport (connector or worker) and settings (required-env).
 - The plan interview asks connector vs custom worker per integration type, and the connector the person picks in Studio wins over the plan.
+
+## Paths (relative to the Orkest repo root)
+Coding agent: open these when you need the upstream or downstream detail. They exist in the Orkest repo (`.claude/...`); in the standalone package replace `.claude/skills/` with `skills/` for our own five skills, and treat the others as unavailable (flag, do not guess).
+
+| Relation | Path | Use it for |
+|---|---|---|
+| Upstream | `.claude/skills/camunda-bpmn/SKILL.md` | Where the send task is placed (C7: `camunda7-bpmn`) |
+| Upstream / overlap | `.claude/skills/pega-connector-to-camunda/SKILL.md` | Email connector, `mail-send`, notifications; OD-4 |
+| Upstream / overlap | `.claude/skills/pega-connector-to-camunda/scripts/notify_c8_map.py` | Notification delivery process generator |
+| Upstream | `.claude/skills/pega-job-scheduler-to-camunda/SKILL.md` | SLA timers, queue processors, schedulers that send |
+| Upstream | `.claude/skills/pega-service-to-camunda/SKILL.md` | Service-Email / listeners (inbound mail) |
+| Upstream | `.claude/standards/required-env.md` | Declare SMTP settings by NAME |
+| Upstream | `.claude/standards/intake-and-prefill.md` | IST time (section 3), e-mail address rule (section 4) |
+| Downstream | `.claude/skills/camunda-job-workers/SKILL.md` | Worker binding plan for the send task |
+| Downstream | `.claude/skills/camunda-security-review/SKILL.md` | Reviews worker and mailer code |
