@@ -56,7 +56,7 @@ Coding agent: when your work touches one of these, put it in `issues.json` as a 
 | ID | Conflict | Evidence | Who decides |
 |---|---|---|---|
 | OD-1 | `pega-portals-to-react` generates role-gated routes (`RoleGate`) and per-portal navigation; Stage 7 standard says one login, no role-based screens, UI never filters tasks by candidate group | `case-workspace.md` section 1 | Person, via plan interview |
-| OD-2 | Forms: this package always emits SurveyJS; the plan prompt (section 5, 7) lets the plan choose "Camunda Forms JSON vs SurveyJS", and the manifest has capability `has.camundaForms` | `pega-chat.ts` plan prompt; `skill-manifest.json` | Person; the plan must say one technology |
+| OD-2 (closed) | **Decided by the owner: SurveyJS only, no Camunda Forms.** Integrator follow-up: the plan prompt (sections 5, 7) still offers "Camunda Forms JSON vs SurveyJS" and the manifest has capability `has.camundaForms`; make the plan say SurveyJS and keep that capability false | `pega-chat.ts` plan prompt; `skill-manifest.json` | Closed |
 | OD-3 | Group/role/authorization seeds exist in both `pega-portals-to-react` and `pega-access-to-camunda-authorizations` | both SKILL.md | Integrator: one owner, the other consumes |
 | OD-4 | The mail send step exists in both `pega-correspondence-to-react-email` (worker + React templates) and `pega-connector-to-camunda` (Email connector, `mail-send`, notifications) | both SKILL.md | Person: connector vs custom worker (the plan interview already asks this per integration type; the Studio choice wins over the plan) |
 | OD-5 | Browser calls Camunda directly (our `camundaClient.js`) vs through the generated backend API | see Verified platform facts | Person / security review |

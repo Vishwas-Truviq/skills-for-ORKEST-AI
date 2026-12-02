@@ -87,7 +87,7 @@ pega-connector-to-camunda / job-scheduler <--> correspondence (templates, trigge
 ```
 - **Why we depend on them:** a form needs a user task, a mail needs a trigger and a transport, a report needs a table, a portal needs identity and routing. Our converters only see the Pega export.
 - **Why they depend on us:** every user task needs a form, every landing page a dashboard, every send task a rendered body, every approval group an identity seed.
-- **Open decisions you must not settle** (one-login vs role-gated portals, SurveyJS vs Camunda Forms, identity-seed owner, connector vs worker for mail, browser-direct calls): record them as flags; see `references/pipeline-contracts.md` and the "Dependencies" reference of each feature skill.
+- **Open decisions you must not settle** (one-login vs role-gated portals, identity-seed owner, connector vs worker for mail, browser-direct calls): record them as flags. SurveyJS-only forms is already decided. See `references/pipeline-contracts.md` and the Dependencies reference of each feature skill.
 
 ## 3. Reporting results to the user
 

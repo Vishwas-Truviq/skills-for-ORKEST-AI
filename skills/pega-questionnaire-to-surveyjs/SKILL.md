@@ -53,7 +53,7 @@ Coding agent: this skill converts only forms. It needs the BPMN user task (Stage
 - **Why we depend on others:** a form is only reachable through a user task with form reference `surveyjs:<form>`; visibility and validation rules belong to the rules skills; who sees a task is decided by the BPMN and Camunda authorizations, not here.
 - **Why others depend on us:** every user task needs a form, and the portal's task page is our `TaskFormPage`.
 - **Missing input:** flag with exit 2 (rule, field, reason); never invent logic, endpoints or groups.
-- **Not yours to decide:** SurveyJS vs Camunda Forms (OD-2); browser-direct vs backend completion (OD-5).
+- **Decided by the owner:** forms are SurveyJS only, no Camunda Forms (OD-2 closed). **Not yours to decide:** browser-direct vs backend completion (OD-5).
 - Full upstream/downstream tables, contracts and verified platform facts: `references/dependencies.md`; shared contracts and open decisions: `../pega-ui-foundation/references/pipeline-contracts.md`.
 
 ## Design principle and exit codes (mandatory - read before running or editing)

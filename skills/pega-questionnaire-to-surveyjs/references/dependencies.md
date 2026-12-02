@@ -19,7 +19,7 @@ and other skills depend on it for the form behind every user task. Shared rules 
 | Data pages and DB (Stage 5-6 `new-database`, backend endpoints) | Endpoint or variable per choice list / prefill | Choice lists and prefilled values must come from data, not typed options | List the endpoint as required; field empty and editable |
 | `pega-connector-to-camunda` | Service task that does a lookup before the user task | "Looked up" fields (`intake-and-prefill.md` section 2) | Treat as person-entered, flag |
 | `pega-access-to-camunda-authorizations` | Group ids for candidate groups | `bindings.json` candidate groups must equal them (case-sensitive in 8.9) | Keep `slug(workbasket)`, flag as OD-3 |
-| Stage 1 plan section 5 (forms) | Form technology decision | Plan may say Camunda Forms; this skill emits SurveyJS only (OD-2) | Flag, do not emit Camunda Forms |
+| Stage 1 plan section 5 (forms) | Form technology: SurveyJS only (decided by the owner, OD-2 closed) | The plan prompt still offers "Camunda Forms JSON vs SurveyJS" and the manifest has `has.camundaForms`; the plan must say SurveyJS and that capability must stay false | A plan naming Camunda Forms: flag it for the integrator; never emit a `.form` |
 
 ## Feeds downstream
 | Consumer | What it takes | Why it needs us |
@@ -47,7 +47,7 @@ Coding agent: open these when you need the upstream or downstream detail. They e
 | Upstream | `.claude/skills/pega-access-to-camunda-authorizations/SKILL.md` | Group ids for candidate groups |
 | Upstream | `.claude/skills/new-database/SKILL.md` | Data stage tables for choice lists and prefill |
 | Upstream | `.claude/standards/intake-and-prefill.md` | Prefilled / looked-up / person-entered field rules (section 2) |
-| Related, conflict | `.claude/skills/camunda-forms/SKILL.md` | Camunda Forms authoring; OD-2 (SurveyJS vs Camunda Forms) |
+| Not used (decided) | `.claude/skills/camunda-forms/SKILL.md` | Camunda Forms is out of scope for this package; do not load it for these forms (OD-2 closed) |
 | Downstream | `.claude/skills/pega-portals-to-react/SKILL.md` | Consumes `TaskFormPage` |
 | Downstream | `.claude/skills/new-react-app/references/case-workspace.md` | Stage 7 `FORM_MAP`, one-login rule |
 | Downstream | `.claude/skills/camunda-security-review/SKILL.md` | Reviews forms and front end |
