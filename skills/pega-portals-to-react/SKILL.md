@@ -1,6 +1,6 @@
 ---
 name: pega-portals-to-react
-description: Converts Pega role-based portals (Rule-Portal navigation and creatable case types, Rule-Persona, access groups, access roles, operators, work groups, work baskets, Rule-UI-Routing) into a React portal shell with role-gated routes, a Camunda task inbox and case creation, plus Camunda 7 groups/authorizations or Camunda 8 roles/groups/authorizations seed files. Use for any Pega portal, persona, access-group-to-portal or work-queue migration. Not for: authorizations design (use pega-access-to-camunda-authorizations), forms (use pega-questionnaire-to-surveyjs) or reports (use pega-reports-to-react-charts).
+description: Converts Pega role-based portals (Rule-Portal navigation and creatable case types, Rule-Persona, access groups, access roles, operators, work groups, work baskets, Rule-UI-Routing) into a React portal shell with role-gated routes, a Camunda task inbox and case creation, plus Camunda 7 groups/authorizations or Camunda 8 roles/groups/authorizations seed files. Use for any Pega portal, persona, access-group-to-portal or work-queue migration. Not for: authorizations design (use pega-access-to-camunda-authorizations), forms (use pega-questionnaire-to-surveyjs) or reports (use pega-reports-to-react-charts). Read references/dependencies.md first for the upstream and downstream skills this one needs and feeds.
 license: Proprietary - internal migration tooling
 compatibility: Python 3.9+. React app needs react-router-dom v6. Seed scripts need Node 18+. Uses ../pega-ui-foundation/scripts.
 metadata:
